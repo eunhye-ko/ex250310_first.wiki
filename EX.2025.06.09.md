@@ -3,6 +3,647 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <conio.h>
+struct StringArray //묶어서 부르는 형식
+{
+	char* s[1000];
+	int count = 0;
+};
+
+void PrintMenu()
+{
+	printf("1. 문자열 입력\n");
+	printf("2. 문자열 출력\n");
+	printf("3. 문자열 검색\n");
+	printf("4. 문자열 삭제\n");
+	printf("0. 문자열 프로그램 종료\n");
+	printf("\n");
+}
+void FreeStringArray(StringArray* ps)
+{
+	for (int i = 0; i < ps->count; ++i)
+		free(ps->s[i]);
+}
+int main()
+{
+	StringArray sa = { 0 }; //초기화
+	int run = 1;
+
+	while (run)
+	{
+		PrintMenu();
+
+		printf("선택 메뉴: ");
+		char c = getchar();
+		switch (c)
+		{
+		case '1':
+		{
+			printf("문자열 입력: ");
+			char buf[1000];
+			gets_s(buf, 1000);
+			if (strcmp("exit", buf) == 0)
+				break;
+
+			sa.s[sa.count] = (char*)malloc(strlen(buf) + 1);
+			strcpy(sa.s[sa.count], buf);
+			++sa.count;
+		}
+		break;
+		case '2':
+		{
+			for (int i = 0; i < sa.count; ++i)
+				printf("string[%d] : %s\n", i, sa.s[i]);
+		}
+		break;
+		case '3':
+		{
+			char buf[1000];
+			printf("검색할 문자열 입력: ");
+			gets_s(buf, 1000);
+			for (int i = 0; i < sa.count; ++i)
+			{
+				if (strcmp(sa.s[i], buf) == 0);
+				{
+					printf(" 찾은 문자열은 %d index 에 존재!\n", i);
+					break;
+				}
+			}
+		}
+		break;
+		case '4': //삭제를 어케 하는지 공부좀 해봐
+			break;
+		case '0':
+			run = 0;
+			break;
+		}
+	}
+
+	FreeStringArray(&sa);
+}
+
+//#pragma warning(disable:4996) // 연습 여기까지지 시험도
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//struct StringArray //묶어서 부르는 형식
+//{
+//	char* s[1000];
+//	int count = 0;
+//};
+//
+//void PrintMenu()
+//{
+//	printf("1. 문자열 입력\n");
+//	printf("2. 문자열 출력\n");
+//	printf("3. 문자열 검색\n");
+//	printf("4. 문자열 삭제\n");
+//	printf("0. 문자열 프로그램 종료\n");
+//	printf("\n");
+//}
+//
+//int main()
+//{
+//	StringArray sa = { 0 }; //초기화
+//	int run = 1;
+//
+//	while (run) 
+//	{
+//		PrintMenu();
+//
+//		printf("선택 메뉴: ");
+//		char c = getchar();
+//		switch (c)
+//		{
+//		case '1':
+//		{
+//			printf("문자열 입력: ");
+//			char buf[1000];
+//			gets_s(buf, 1000);
+//			if (strcmp("exit", buf) == 0)
+//				break;
+//
+//			sa.s[sa.count] = (char*)malloc(strlen(buf) + 1);
+//			strcpy(sa.s[sa.count], buf);
+//			++sa.count;
+//		}
+//		break;
+//		case '2':
+//		{
+//			for (int i = 0; i < sa.count; ++i)
+//				printf("string[%d] : %s\n", i, sa.s[i]);
+//		}
+//		break;
+//		case '3':
+//		{
+//			char buf[1000];
+//			printf("검색할 문자열 입력: ");
+//			gets_s(buf, 1000);
+//			for (int i = 0; i < sa.count; ++i)
+//			{
+//				if (strcmp(sa.s[i], buf) == 0);
+//				{
+//					printf(" 찾은 문자열은 %d index 에 존재!\n", i);
+//					break;
+//				}
+//			}
+//		}
+//		break;
+//		case '4': //삭제를 어케 하는지 공부좀 해봐
+//			break;
+//		case '0':
+//			run = 0;
+//			break;
+//		}
+//	}
+//
+//	for (int i = 0; i < sa.count; ++i)
+//		free(sa.s[i]);
+//}
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//void PrintMenu()
+//{
+//	printf("1. 문자열 입력\n");
+//	printf("2. 문자열 출력\n");
+//	printf("3. 문자열 검색\n");
+//	printf("4. 문자열 삭제\n");
+//	printf("0. 문자열 프로그램 종료\n");
+//	printf("\n");
+//}
+//
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0;
+//	int run = 1;
+//
+//	while (run) //= while
+//	{
+//		PrintMenu();
+//
+//		printf("선택 메뉴: ");
+//		char c = getchar();
+//		switch (c)
+//		{
+//		case '1':
+//		{
+//			printf("문자열 입력: ");
+//			char buf[1000];
+//			gets_s(buf, 1000);
+//			if (strcmp("exit", buf) == 0)
+//				break;
+//
+//			s[count] = (char*)malloc(strlen(buf) + 1);
+//			strcpy(s[count], buf);
+//			++count;
+//		}
+//		break;
+//		case '2':
+//		{
+//			for (int i = 0; i < count; ++i)
+//				printf("string[%d] : %s\n", i, s[i]);
+//		}
+//		break;
+//		case '3':
+//		{
+//			char buf[1000];
+//			printf("검색할 문자열 입력: ");
+//			gets_s(buf, 1000);
+//			for (int i = 0; i < count; ++i)
+//			{
+//				if(strcmp(s[i], buf) == 0);
+//				{
+//					printf(" 찾은 문자열은 %d index 에 존재!\n", i);
+//					break;
+//				}
+//			}
+//		}
+//			break;
+//		case '4': //삭제를 어케 하는지 공부좀 해봐
+//			break;
+//		case '0':
+//			run = 0;
+//			break;
+//		}
+//	}
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//
+//int main()
+//{
+//	int arr[10] = { 10, 20,30,40,50 };
+//	int count = 5;
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//
+//	int delIndex = 1;
+//	for (int i = delIndex; i < count -1; ++i)
+//	arr[i] = arr[i+1];
+//
+//	--count; //카운터가 하나 줄음
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//
+//int main()
+//{
+//	int arr[10] = { 10, 20,30,40,50 };
+//	int count = 5;
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//
+//	int delIndex = 1;
+//	arr[1] = ar[2];
+//	arr[2] = ar[3];
+//	arr[3] = ar[4];
+//	
+//	--count; //카운터가 하나 줄음
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//}
+
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//
+//int main()
+//{
+//	int arr[10] = { 10, 20,30,40,50 };
+//	int count = 5;
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//
+//	int delIndex = 1;
+//	arr[delIndex] = arr[count - 1];
+//	--count; //카운터가 하나 줄음
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("[%d] : %d\n", i, arr[i]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//void PrintMenu()
+//{
+//	printf("1. 문자열 입력\n");
+//	printf("2. 문자열 출력\n");
+//	printf("3. 문자열 검색\n");
+//	printf("4. 문자열 삭제\n");
+//	printf("0. 문자열 프로그램 종료\n");
+//	printf("\n");
+//}
+//
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0;
+//	int run = 0;
+//
+//	while (run) //= while
+//	{
+//		PrintMenu();
+//
+//		printf("선택 메뉴: ");
+//		char c = getchar();
+//		switch (c)
+//		{
+//		case '1':
+//		{
+//			printf("문자열 입력: ");
+//			char buf[1000];
+//			gets_s(buf, 1000);
+//			if (strcmp("exit", buf) == 0)
+//				break;
+//
+//			s[count] = (char*)malloc(strlen(buf) + 1);
+//			strcpy(s[count], buf);
+//			++count;
+//		}
+//		break;
+//		case '2':
+//		{
+//			for (int i = 0; i < count; ++i)
+//				printf("string[%d] : %s\n", i, s[i]);
+//		}
+//		break;
+//		case '3':
+//		{
+//			char buf[1000];
+//			printf("검색할 문자열 입력: ");
+//			gets_s(buf, 1000);
+//			for (int i = 0; i < count; ++i);
+//			{
+//				if(strcmp(s[i], buf) == 0);
+//				{
+//					printf(" 찾은 문자열은 %d index 에 존재!\n", i);
+//					break;
+//				}
+//			}
+//		}
+//			break;
+//		case '4': //삭제를 어케 하는지 공부좀 해봐
+//			break;
+//		case '0':
+//			run = 0;
+//			break;
+//		}
+//	}
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//}
+
+//
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//#include <conio.h>
+//void PrintMenu()
+//{
+//	printf("1. 문자열 입력\n");
+//	printf("2. 문자열 출력\n");
+//	printf("3. 문자열 검색\n");
+//	printf("4. 문자열 삭제\n");
+//	printf("0. 문자열 프로그램 종료\n");
+//	printf("\n");
+//}
+//
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0;
+//	int run = 0;
+//
+//	while(run) //= while
+//	{
+//		PrintMenu();
+//
+//		printf("선택 메뉴: ");
+//		char c = getchar();
+//		switch (c)
+//		{
+//		case '1':
+//		{
+//			printf("문자열 입력: ");
+//			char buf[1000];
+//			gets_s(buf, 1000);
+//			if (strcmp("exit", buf) == 0)
+//				break;
+//
+//			s[count] = (char*)malloc(strlen(buf) + 1);
+//			strcpy(s[count], buf);
+//			++count;
+//		}
+//		break;
+//		case '2':
+//		{
+//			for (int i = 0; i < count; ++i)
+//				printf("string[%d] : %s\n", i, s[i]);
+//		}
+//			break;
+//		case '3':
+//			break;
+//		case '4':
+//			break;
+//		case '0':
+//			run = 0;
+//		    break;
+//		}
+//	}
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("string[%d] : %s\n", i, s[i]);
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//void PrintMenu()
+//{
+//	printf("1. 문자열 입력\n");
+//	printf("2. 문자열 출력\n");
+//	printf("3. 문자열 검색\n");
+//	printf("4. 문자열 삭제\n");
+//	printf("0. 문자열 프로그램 종료\n");
+//	printf("\n");
+//}
+//
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0;
+//
+//	while(run) //= while
+//	{
+//		PrintMenu();
+//
+//		printf("선택 메뉴: ");
+//		char c = getchar();
+//		switch (c)
+//		{
+//		case '1';
+//		{
+//			printf("문자열 입력: ");
+//			char buf[1000];
+//			gets_s(buf, 1000);
+//			if (strcmp("exit", buf) == 0)
+//				break;
+//
+//			s[count] = (char*)malloc(strlen(buf) + 1);
+//			strcpy(s[count], buf);
+//			++count;
+//		}
+//			break;
+//			case '2';
+//				break;
+//			case '3';
+//				break;
+//			case '4';
+//				break;
+//			case '0';
+//			    run = 0;
+//				break;
+//		}
+//	}
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("string[%d] : %s\n", i, s[i]);
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0; //데이터가 없다
+//
+//	for (;;) //= while
+//	{
+//		printf("문자열 입력: ");
+//		char buf[1000];
+//		gets_s(buf, 1000);
+//		if (strcmp("exit", buf) == 0)
+//			break;
+//
+//		s[count] = (char*)malloc(strlen(buf) + 1);//힙 생성
+//		strcpy(s[count], buf);//복사
+//		++count;
+//	}
+//	for (int i = 0; i < count; ++i)
+//		printf("string[%d] : %s\n", i, s[i]);
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//}
+
+```
+검색 cmd-dir-vid-exit
+```c
+#pragma warning(disable:4996) // 연습
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+int main()
+{
+	char* s[1000] = { NULL };
+	int count = 0; //데이터가 없다
+	for (int i = 0 ; i < 5 ; ++i)
+	{
+		printf("문자열 입력: ");
+		char buf[1000];
+		gets_s(buf, 1000);
+		s[count] = (char*)malloc(strlen(buf) + 1);//힙 생성
+		strcpy(s[count], buf);//복사
+		++count;
+	}
+	for (int i = 0; i < count; ++i)
+		printf("string[%d] : %s\n", i, s[i]);
+
+	for (int i = 0; i < count; ++i)
+		free(s[i]);
+}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0; //데이터가 없다
+//
+//	printf("문자열 입력: ");
+//	char buf[1000];
+//	gets_s(buf, 1000);
+//	s[count] = (char*)malloc(strlen(buf) + 1);
+//	strcpy(s[count], buf);
+//	++count;  
+//
+//	printf("문자열 입력: ");
+//	gets_s(buf, 1000);
+//	s[count] = (char*)malloc(strlen(buf) + 1);
+//	strcpy(s[count], buf);
+//	++count; 
+//
+//	printf("문자열 입력: ");
+//	gets_s(buf, 1000);
+//	s[count] = (char*)malloc(strlen(buf) + 1);
+//	strcpy(s[count], buf);
+//	++count;
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("string[%d] : %s\n", i, s[i]); 
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//	//free(s[1]);
+//}
+
+//#pragma warning(disable:4996) // 연습
+//#include <stdio.h>
+//#include <string.h>
+//#include <stdlib.h>
+//int main()
+//{
+//	char* s[1000] = { NULL };
+//	int count = 0; //데이터가 없다
+//
+//	printf("문자열 입력: ");
+//	char buf[1000];
+//	gets_s(buf, 1000);
+//
+//	//int a[10];-> 2개
+//
+//
+//	s[0] = (char*)malloc(strlen(buf) + 1);
+//	strcpy(s[count], buf);
+//	++count;   //1개, 저장되어야 하는 인덱스의 위치
+//
+//	printf("문자열 입력: ");
+//	gets_s(buf, 1000);
+//
+//
+//	s[1] = (char*)malloc(strlen(buf) + 1);
+//	strcpy(s[count], buf);
+//	++count; //2개
+//
+//	for (int i = 0; i < count; ++i)
+//		printf("string[%d] : %s\n", i, s[i]); //카운터 갯수와 같음
+//	//
+//	// printf("string[%d] : %s\n",i, s[i]);
+//
+//	for (int i = 0; i < count; ++i)
+//		free(s[i]);
+//	//free(s[1]);
+//}
+```
+```c
+#pragma warning(disable:4996) // 연습
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 int main()
 {
 
