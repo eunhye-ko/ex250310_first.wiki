@@ -1,4 +1,102 @@
 ```c
+
+#pragma warning(disable: 4996)
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <conio.h>
+
+struct StringArray
+{
+	char* s[1000];
+	int count = 0;
+};
+
+void PrintMenu()
+{
+	printf("1. 문자열 입력\n");
+	printf("2. 문자열 출력\n");
+	printf("3. 문자열 검색\n");
+	printf("4. 문자열 삭제\n");
+	printf("0. 프로그램 종료\n");
+	printf("\n");
+}
+void FreeStringArray(StringArray* ps)
+{
+	for (int i = 0; i < ps->count; ++i)
+		free(ps->s[i]);
+}
+int main()
+{
+	StringArray sa = { 0 };
+	int run = 1;
+
+	while (run)
+	{
+		PrintMenu();
+		printf("선택 메뉴: ");
+		char c = getchar();
+		while (getchar() != '\n'); // 버퍼 비우기)
+		switch (c)
+		{
+		case'1':
+		{
+			char buf[1000];
+			printf(" 문자열 입력 : ");
+			gets_s(buf, 1000);
+			if (strcmp("exit", buf) == 0)
+				break;
+
+			sa.s[sa.count] = (char*)malloc(strlen(buf) + 1);
+			strcpy(sa.s[sa.count], buf);
+			++sa.count;
+		}
+		break;
+		case'2':
+		{
+			for (int i = 0; i < sa.count; ++i)
+
+				printf("string[%d] : %s\n", i, sa.s[i]);
+
+		}
+		break;
+		case '3':
+		{
+			char buf[1000];
+			printf("검색할 문자열 입력 : ");
+			gets_s(buf, 1000);
+			for (int i = 0; i < sa.count; ++i)
+			{
+				if (strcmp(sa.s[i], buf) == 0)
+				{
+					printf("찾은 문자열은 %d index에 존재\n", i);
+					break;
+				}
+			}
+
+		}
+		break;
+		case '4':
+		{
+			char buf[1000];
+			printf("삭제할 문자열 입력 : ");
+			gets_s(buf, 1000);
+			for (int i = 0; i < sa.count; ++i)
+			{
+
+			}
+		}
+		break;
+		case '0':
+			run = 0;
+			break;
+		}
+	}
+	FreeStringArray(&sa);
+}
+
+```
+```c
 #pragma warning(disable:4996) // 연습
 #include <stdio.h>
 #include <string.h>
