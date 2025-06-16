@@ -83,6 +83,16 @@ int main()
 			gets_s(buf, 1000);
 			for (int i = 0; i < sa.count; ++i)
 			{
+                             if (strcmp(sa.s[i], buf) == 0)
+                             {
+				free(sa.s[i]); //메모리 해제
+				for (int j = i; j < sa.count - 1; ++j) //뒤로 당기기
+					sa.s[j] = sa.s[j + 1];
+				sa.s[sa.count - 1] = NULL; //마지막은 NULL로 초기화
+				--sa.count; //카운트 감소
+				printf("문자열 '%s' 삭제 완료!\n", buf);
+				break;
+                             }
 
 			}
 		}
